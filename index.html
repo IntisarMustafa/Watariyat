@@ -129,7 +129,7 @@ mark{background:#FFF1B8;color:inherit;border-radius:3px}
 @media(min-width:860px){:root{--hh:72px}.hero{padding:36px 0 88px}.hero__in{grid-template-columns:1.4fr 1fr;align-items:center;gap:40px}.panel{flex-direction:column;align-items:stretch;padding:24px;gap:20px}.panel__logos{justify-content:center;gap:16px}.panel__logos img{width:56px;height:56px;border-radius:12px}.stats{border-top:1px solid rgba(255,255,255,.14);padding-top:18px}.stat dd{font-size:2rem}.chips{flex-wrap:wrap}.btn--sq{width:auto;padding:0 16px}.btn__t{display:inline}.seg__b{padding:0 14px}.seg__b span{display:inline}}
 @media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr);gap:24px}.row__a{grid-template-columns:26px minmax(0,1fr) 150px 150px 120px 20px;grid-template-areas:"dot title cat by date go";align-items:center;column-gap:16px}.row__dot{margin-top:0}.row__meta{display:contents}.row__cat{grid-area:cat}.row__by{grid-area:by}.row__date{grid-area:date}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-</style>
+.science-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.emb .badge,.emb .emb__no,.emb .emb__cat{z-index:2}.emb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 65%,rgba(0,58,99,.24));pointer-events:none;z-index:1}</style>
 </head>
 <body>
 <a class="skip" href="#library">تخطَّ إلى المنشورات</a>
@@ -206,7 +206,7 @@ mark{background:#FFF1B8;color:inherit;border-radius:3px}
     </div>
     <ul class="fmeta"><li>برنامج التعليم في الأونروا</li><li>مبادرة تمكين</li><li><a data-channel target="_blank" rel="noopener">قناة وتريات العلوم على Microsoft Teams</a></li></ul>
   </div>
-</footer>
+<p style="text-align:center;font-size:.75rem;color:#607589;padding:6px">Visual in this file was generated with Microsoft Copilot.</p></footer>
 <button class="fab" type="button" data-top aria-label="العودة إلى الأعلى"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <script>
 const CHANNEL="https://teams.microsoft.com/l/channel/19%3A75b50b60dbac4734aed0ad3a2d5568d5%40thread.tacv2/6.%20%D9%88%D8%AA%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85?groupId=3fb9cda1-b569-4a4e-80ee-dee38dc76180&tenantId=c7928542-1e64-4821-a662-1e0653fc9009";
@@ -385,6 +385,7 @@ const norm=s=>String(s||"").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const lbl=n=>n==1?"منشور واحد":n==2?"منشوران":(n>=3&&n<=10)?`${ar(n)} منشورات`:`${ar(n)} منشورًا`;
 function hl(t,q){if(!q)return esc(t);let s="",m=[];for(let i=0;i<t.length;i++){for(const ch of (t[i]===" "?" ":norm(t[i]))){s+=ch;m.push(i)}}const nq=norm(q),a=s.indexOf(nq);if(a<0||!nq)return esc(t);const st=m[a],en=m[a+nq.length-1]+1;return esc(t.slice(0,st))+"<mark>"+esc(t.slice(st,en))+"</mark>"+esc(t.slice(en))}
+POSTS.forEach((p,i)=>p.image=`science_${String(i+1).padStart(2,"0")}.jpg`);
 [...POSTS].sort((a,b)=>a.iso.localeCompare(b.iso)).forEach((p,i)=>p.n=i+1);
 const S={cat:"all",q:"",sort:"new",view:"cards"};const VK="watariyat-view";
 $$("[data-channel]").forEach(a=>a.href=CHANNEL);
@@ -397,7 +398,7 @@ Object.keys(CATS).filter(k=>POSTS.some(p=>p.cat===k)).forEach(k=>chip(k,k,CATS[k
 const sync=()=>$$(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cat===S.cat));
 const ANG=[135,160,200,225,110,250];
 function emblem(p,c){const v=p.n%4,ang=ANG[p.n%ANG.length],rot=(p.n*37)%360;
-return `<div class="emb p${v}" style="--ang:${ang}deg;--rot:${rot}deg" aria-hidden="true"><span class="badge">${icon(c.icon)}${esc(p.cat)}</span><span class="emb__no">#${ar(p.n)}</span><span class="emb__ring"><img src="tamkeen.png" alt="" onerror="this.outerHTML='<span class=fb>تمكين</span>'"></span><span class="emb__cat">${icon(c.icon)}</span></div>`}
+return `<div class="emb p${v}" style="--ang:${ang}deg;--rot:${rot}deg" aria-hidden="true"><img class="science-photo" src="${esc(p.image)}" alt="" loading="lazy"><span class="badge">${icon(c.icon)}${esc(p.cat)}</span><span class="emb__no">#${ar(p.n)}</span><span class="emb__cat">${icon(c.icon)}</span></div>`}
 function card(p){const c=CATS[p.cat];return `<article class="card reveal" style="--c:${c.color};--tint:${c.tint}">${emblem(p,c)}
 <div class="card__body"><h3 class="card__title">${hl(p.title,S.q)}</h3>
 <div class="meta"><span class="avatar">${esc(p.author[0])}</span><span class="who"><strong>${hl(p.author,S.q)}</strong><time>${esc(p.date)}</time></span></div>
